@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Demo PWA de pedidos de comida: interfaz elegante, rapida y optimizada para movil."
+    />
+    <meta name="theme-color" content="#5A001A" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Fuego & Sol | Demo PWA</title>
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark">Fuego & Sol</span>
+        <span class="brand-tag">Pedidos rapidos y sabrosos</span>
+      </div>
+      <nav class="main-nav">
+        <a href="#home">Home</a>
+        <a href="#destacados">Destacados</a>
+        <a href="#detalle">Detalle</a>
+        <a href="#carrito">Carrito</a>
+        <a href="#pago">Pago</a>
+      </nav>
+      <button class="cta-button">
+        Pedir ahora
+        <span class="cart-pill"><span class="cart-count">2</span></span>
+      </button>
+    </header>
+
+    <main>
+      <section id="home" class="hero" data-reveal>
+        <div class="hero-content">
+          <p class="eyebrow">PWA Demo</p>
+          <h1>
+            Hacemos lo que se te antoja
+            <span>Rapido, simple y elegante.</span>
+          </h1>
+          <p class="lead">
+            Pensada para movil: botones grandes, lectura clara y una experiencia
+            de compra sin friccion.
+          </p>
+          <div class="hero-actions">
+            <button class="cta-button solid">Armar mi pedido</button>
+            <button class="cta-button ghost">Ver menu</button>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <span class="metric">18 min</span>
+              <span class="metric-label">Tiempo promedio</span>
+            </div>
+            <div>
+              <span class="metric">4.9</span>
+              <span class="metric-label">Rating local</span>
+            </div>
+            <div>
+              <span class="metric">+120</span>
+              <span class="metric-label">Pedidos diarios</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="plate">
+            <div class="plate-inner">
+            </div>
+          </div>
+          <div class="badge">Nuevo combo</div>
+        </div>
+      </section>
+
+      <section class="categories" data-reveal>
+        <div class="section-head">
+          <h2>Categorias favoritas</h2>
+          <p>Explora rapido desde el pulgar.</p>
+        </div>
+        <div class="category-grid">
+          <article class="chip">
+            <span>Fuego</span>
+            <div>
+              <h3>Combos fuego</h3>
+              <p>+2 guarniciones</p>
+            </div>
+          </article>
+          <article class="chip">
+            <span>Taco</span>
+            <div>
+              <h3>Tacos dorados</h3>
+              <p>Crunch total</p>
+            </div>
+          </article>
+          <article class="chip">
+            <span>Bebida</span>
+            <div>
+              <h3>Refrescos</h3>
+              <p>Bien frio</p>
+            </div>
+          </article>
+          <article class="chip">
+            <span>Snack</span>
+            <div>
+              <h3>Snacks</h3>
+              <p>Extra queso</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="destacados" class="featured" data-reveal>
+        <div class="section-head">
+          <h2>Destacados del dia</h2>
+          <p>Selecciones con colores intensos y fotos protagonistas.</p>
+        </div>
+        <div class="card-grid">
+          <article class="food-card">
+            <div class="card-media one"></div>
+            <div class="card-body">
+              <h3>Combo Sol Dorado</h3>
+              <p>Pollo crispy, salsa miel, papas y bebida.</p>
+              <div class="card-row">
+                <span class="price">$8.50</span>
+                <button class="mini-button" data-add>Agregar</button>
+              </div>
+            </div>
+          </article>
+          <article class="food-card">
+            <div class="card-media two"></div>
+            <div class="card-body">
+              <h3>Wrap Picante</h3>
+              <p>Carne sazonada, verduras crujientes y crema.</p>
+              <div class="card-row">
+                <span class="price">$6.20</span>
+                <button class="mini-button" data-add>Agregar</button>
+              </div>
+            </div>
+          </article>
+          <article class="food-card">
+            <div class="card-media three"></div>
+            <div class="card-body">
+              <h3>Tacos Lava</h3>
+              <p>Tripleta de tacos con salsa roja intensa.</p>
+              <div class="card-row">
+                <span class="price">$7.10</span>
+                <button class="mini-button" data-add>Agregar</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="detalle" class="detail" data-reveal>
+        <div class="detail-media"></div>
+        <div class="detail-body">
+          <p class="eyebrow">Detalle</p>
+          <h2>Hamburguesa Sol y Fuego</h2>
+          <p>
+            Pan brioche dorado, doble carne, queso fundido y salsa de ajies
+            dulces. Preparada para que cada bocado se sienta premium.
+          </p>
+          <ul class="detail-list">
+            <li>Ingredientes frescos, sin salsas pesadas</li>
+            <li>Personaliza el nivel de picante</li>
+            <li>Incluye papas con paprika</li>
+          </ul>
+          <div class="detail-actions">
+            <span class="price">$9.40</span>
+            <button class="cta-button solid">Sumar al carrito</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="carrito" class="cart" data-reveal>
+        <div class="section-head">
+          <h2>Carrito rapido</h2>
+          <p>Revisa y ajusta sin salir del flujo.</p>
+        </div>
+        <div class="cart-grid">
+          <div class="cart-list">
+            <article class="cart-item">
+              <div class="cart-thumb one"></div>
+              <div class="cart-info">
+                <h3>Combo Sol Dorado</h3>
+                <p>Sin cebolla, extra salsa</p>
+              </div>
+              <div class="cart-qty">
+                <button aria-label="Disminuir">-</button>
+                <span>1</span>
+                <button aria-label="Aumentar">+</button>
+              </div>
+              <span class="price">$8.50</span>
+            </article>
+            <article class="cart-item">
+              <div class="cart-thumb two"></div>
+              <div class="cart-info">
+                <h3>Wrap Picante</h3>
+                <p>Extra queso</p>
+              </div>
+              <div class="cart-qty">
+                <button aria-label="Disminuir">-</button>
+                <span>2</span>
+                <button aria-label="Aumentar">+</button>
+              </div>
+              <span class="price">$12.40</span>
+            </article>
+          </div>
+          <aside class="cart-summary">
+            <h3>Resumen</h3>
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span>$20.90</span>
+            </div>
+            <div class="summary-row">
+              <span>Envio</span>
+              <span>$1.50</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total</span>
+              <span>$22.40</span>
+            </div>
+            <button class="cta-button solid">Continuar pago</button>
+          </aside>
+        </div>
+      </section>
+
+      <section id="pago" class="checkout" data-reveal>
+        <div class="section-head">
+          <h2>Pago express</h2>
+          <p>Forma de pago y entrega listos en segundos.</p>
+        </div>
+        <div class="checkout-grid">
+          <form class="checkout-form">
+            <label>
+              Nombre
+              <input type="text" placeholder="Tu nombre" />
+            </label>
+            <label>
+              Direccion
+              <input type="text" placeholder="Calle, numero, referencia" />
+            </label>
+            <label>
+              Metodo de pago
+              <select>
+                <option>Tarjeta</option>
+                <option>Transferencia</option>
+                <option>Efectivo</option>
+              </select>
+            </label>
+            <label>
+              Nota para el pedido
+              <textarea rows="3" placeholder="Sin picante, dejar en recepcion"></textarea>
+            </label>
+            <button type="button" class="cta-button solid">
+              Confirmar pedido
+            </button>
+          </form>
+          <div class="checkout-card">
+            <h3>Entrega estimada</h3>
+            <p class="time">20 - 30 min</p>
+            <div class="divider"></div>
+            <p>
+              Todos los pedidos se preparan al momento para mantener la textura
+              y el calor ideal.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Demo PWA para portafolio · <span data-year></span></p>
+    </footer>
+
+    <nav class="mobile-nav">
+      <a href="#home">Home</a>
+      <a href="#destacados">Menu</a>
+      <a href="#carrito">Carrito</a>
+      <a href="#pago">Pago</a>
+    </nav>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

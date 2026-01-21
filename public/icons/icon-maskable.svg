@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Fuego y Sol">
+  <defs>
+    <linearGradient id="grad" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#E53935" />
+      <stop offset="100%" stop-color="#F9A825" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#grad)" />
+  <path
+    d="M256 120c36 48 10 80 56 118 30 24 42 54 42 86 0 62-46 110-98 110-58 0-102-46-102-112 0-48 30-80 60-104 30-24 20-54 42-98z"
+    fill="#FFF6E5"
+  />
+</svg>
