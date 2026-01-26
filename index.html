@@ -22,8 +22,11 @@
     <div class="ambient" aria-hidden="true"></div>
     <header class="site-header">
       <div class="brand">
-        <span class="brand-mark">Fuego & Sol</span>
-        <span class="brand-tag">Pedidos rapidos y sabrosos</span>
+        <img class="brand-logo" src="/src/img/FS_logo.png" alt="Logo Fuego & Sol" />
+        <div class="brand-text">
+          <span class="brand-mark">Fuego & Sol</span>
+          <span class="brand-tag">Pedidos rapidos y sabrosos</span>
+        </div>
       </div>
       <nav class="main-nav">
         <a href="#home">Home</a>
@@ -32,7 +35,9 @@
         <a href="#carrito">Carrito</a>
         <a href="#pago">Pago</a>
       </nav>
-      <button class="cta-button">
+      <span class="admin-indicator" aria-hidden="true">Admin activo</span>
+      <button class="mini-button demo-button" data-cta="open-demo">Demo</button>
+      <button class="cta-button" data-cta="open-cart">
         Pedir ahora
         <span class="cart-pill"><span class="cart-count">2</span></span>
       </button>
@@ -51,8 +56,12 @@
             de compra sin friccion.
           </p>
           <div class="hero-actions">
-            <button class="cta-button solid">Armar mi pedido</button>
-            <button class="cta-button ghost">Ver menu</button>
+            <button class="cta-button solid" data-cta="start-order">
+              Armar mi pedido
+            </button>
+            <button class="cta-button ghost" data-cta="view-menu">
+              Ver menu
+            </button>
           </div>
           <div class="hero-metrics">
             <div>
@@ -121,36 +130,36 @@
           <p>Selecciones con colores intensos y fotos protagonistas.</p>
         </div>
         <div class="card-grid">
-          <article class="food-card">
-            <div class="card-media one"></div>
+          <article class="food-card skeleton-card">
+            <div class="card-media skeleton-block"></div>
             <div class="card-body">
-              <h3>Combo Sol Dorado</h3>
-              <p>Pollo crispy, salsa miel, papas y bebida.</p>
+              <div class="skeleton-line wide"></div>
+              <div class="skeleton-line"></div>
               <div class="card-row">
-                <span class="price">$8.50</span>
-                <button class="mini-button" data-add>Agregar</button>
+                <div class="skeleton-line short"></div>
+                <div class="skeleton-pill"></div>
               </div>
             </div>
           </article>
-          <article class="food-card">
-            <div class="card-media two"></div>
+          <article class="food-card skeleton-card">
+            <div class="card-media skeleton-block"></div>
             <div class="card-body">
-              <h3>Wrap Picante</h3>
-              <p>Carne sazonada, verduras crujientes y crema.</p>
+              <div class="skeleton-line wide"></div>
+              <div class="skeleton-line"></div>
               <div class="card-row">
-                <span class="price">$6.20</span>
-                <button class="mini-button" data-add>Agregar</button>
+                <div class="skeleton-line short"></div>
+                <div class="skeleton-pill"></div>
               </div>
             </div>
           </article>
-          <article class="food-card">
-            <div class="card-media three"></div>
+          <article class="food-card skeleton-card">
+            <div class="card-media skeleton-block"></div>
             <div class="card-body">
-              <h3>Tacos Lava</h3>
-              <p>Tripleta de tacos con salsa roja intensa.</p>
+              <div class="skeleton-line wide"></div>
+              <div class="skeleton-line"></div>
               <div class="card-row">
-                <span class="price">$7.10</span>
-                <button class="mini-button" data-add>Agregar</button>
+                <div class="skeleton-line short"></div>
+                <div class="skeleton-pill"></div>
               </div>
             </div>
           </article>
@@ -161,8 +170,8 @@
         <div class="detail-media"></div>
         <div class="detail-body">
           <p class="eyebrow">Detalle</p>
-          <h2>Hamburguesa Sol y Fuego</h2>
-          <p>
+          <h2 data-detail-name>Hamburguesa Sol y Fuego</h2>
+          <p data-detail-description>
             Pan brioche dorado, doble carne, queso fundido y salsa de ajies
             dulces. Preparada para que cada bocado se sienta premium.
           </p>
@@ -172,8 +181,10 @@
             <li>Incluye papas con paprika</li>
           </ul>
           <div class="detail-actions">
-            <span class="price">$9.40</span>
-            <button class="cta-button solid">Sumar al carrito</button>
+            <span class="price" data-detail-price>--</span>
+            <button class="cta-button solid" data-add data-id="burger-sol">
+              Sumar al carrito
+            </button>
           </div>
         </div>
       </section>
@@ -185,48 +196,31 @@
         </div>
         <div class="cart-grid">
           <div class="cart-list">
-            <article class="cart-item">
-              <div class="cart-thumb one"></div>
+            <article class="cart-item skeleton-card">
+              <div class="cart-thumb skeleton-block"></div>
               <div class="cart-info">
-                <h3>Combo Sol Dorado</h3>
-                <p>Sin cebolla, extra salsa</p>
+                <div class="skeleton-line wide"></div>
+                <div class="skeleton-line"></div>
               </div>
-              <div class="cart-qty">
-                <button aria-label="Disminuir">-</button>
-                <span>1</span>
-                <button aria-label="Aumentar">+</button>
-              </div>
-              <span class="price">$8.50</span>
+              <div class="cart-qty skeleton-pill"></div>
+              <div class="skeleton-line short"></div>
             </article>
-            <article class="cart-item">
-              <div class="cart-thumb two"></div>
+            <article class="cart-item skeleton-card">
+              <div class="cart-thumb skeleton-block"></div>
               <div class="cart-info">
-                <h3>Wrap Picante</h3>
-                <p>Extra queso</p>
+                <div class="skeleton-line wide"></div>
+                <div class="skeleton-line"></div>
               </div>
-              <div class="cart-qty">
-                <button aria-label="Disminuir">-</button>
-                <span>2</span>
-                <button aria-label="Aumentar">+</button>
-              </div>
-              <span class="price">$12.40</span>
+              <div class="cart-qty skeleton-pill"></div>
+              <div class="skeleton-line short"></div>
             </article>
           </div>
           <aside class="cart-summary">
-            <h3>Resumen</h3>
-            <div class="summary-row">
-              <span>Subtotal</span>
-              <span>$20.90</span>
-            </div>
-            <div class="summary-row">
-              <span>Envio</span>
-              <span>$1.50</span>
-            </div>
-            <div class="summary-row total">
-              <span>Total</span>
-              <span>$22.40</span>
-            </div>
-            <button class="cta-button solid">Continuar pago</button>
+            <div class="skeleton-line wide"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line wide"></div>
+            <div class="skeleton-pill"></div>
           </aside>
         </div>
       </section>
@@ -240,15 +234,19 @@
           <form class="checkout-form">
             <label>
               Nombre
-              <input type="text" placeholder="Tu nombre" />
+              <input type="text" placeholder="Tu nombre" data-field="name" />
             </label>
             <label>
               Direccion
-              <input type="text" placeholder="Calle, numero, referencia" />
+              <input
+                type="text"
+                placeholder="Calle, numero, referencia"
+                data-field="address"
+              />
             </label>
             <label>
               Metodo de pago
-              <select>
+              <select data-field="payment">
                 <option>Tarjeta</option>
                 <option>Transferencia</option>
                 <option>Efectivo</option>
@@ -258,9 +256,14 @@
               Nota para el pedido
               <textarea rows="3" placeholder="Sin picante, dejar en recepcion"></textarea>
             </label>
-            <button type="button" class="cta-button solid">
+            <button
+              type="button"
+              class="cta-button solid"
+              data-cta="confirm-order"
+            >
               Confirmar pedido
             </button>
+            <div class="form-message" role="status" aria-live="polite"></div>
           </form>
           <div class="checkout-card">
             <h3>Entrega estimada</h3>
@@ -273,7 +276,70 @@
           </div>
         </div>
       </section>
+
     </main>
+
+    <div class="modal" data-modal="order" aria-hidden="true">
+      <div class="modal-backdrop" data-cta="close-modal"></div>
+      <div class="modal-panel" role="dialog" aria-modal="true">
+        <div class="modal-head">
+          <h3>Resumen del pedido</h3>
+          <button class="mini-button" data-cta="close-modal">Cerrar</button>
+        </div>
+        <div class="modal-body">
+          <div class="order-summary"></div>
+          <div class="order-total"></div>
+          <div class="order-success" aria-live="polite">
+            <div class="success-mark">
+              <span class="check"></span>
+            </div>
+            <p class="success-title">Pedido confirmado</p>
+            <p class="success-text">
+              Ya estamos preparando tu pedido. Codigo
+              <span class="success-code">FS-000</span>.
+              Te avisaremos cuando salga.
+            </p>
+            <button class="cta-button solid" data-cta="close-modal">
+              Cerrar
+            </button>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="cta-button ghost" data-cta="close-modal">
+            Seguir editando
+          </button>
+          <button class="cta-button solid" data-cta="finalize-order">
+            Confirmar y enviar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" data-modal="demo" aria-hidden="true">
+      <div class="modal-backdrop" data-cta="close-modal"></div>
+      <div class="modal-panel" role="dialog" aria-modal="true">
+        <div class="modal-head">
+          <h3>Demo tecnica</h3>
+          <button class="mini-button" data-cta="close-modal">Cerrar</button>
+        </div>
+        <div class="modal-body">
+          <p>
+            Esta demo guarda los platillos en tu navegador usando localStorage.
+            Las fotos se almacenan como archivos locales temporales para la
+            vista previa.
+          </p>
+          <p>
+            En produccion se recomienda subir las imagenes a un storage como
+            Firebase Storage y guardar los datos en un backend real.
+          </p>
+        </div>
+        <div class="modal-actions">
+          <button class="cta-button solid" data-cta="close-modal">
+            Entendido
+          </button>
+        </div>
+      </div>
+    </div>
 
     <footer class="site-footer">
       <p>Demo PWA para portafolio · <span data-year></span></p>
@@ -284,6 +350,7 @@
       <a href="#destacados">Menu</a>
       <a href="#carrito">Carrito</a>
       <a href="#pago">Pago</a>
+      <span class="admin-indicator mobile" aria-hidden="true">Admin</span>
     </nav>
 
     <script type="module" src="/src/main.js"></script>

@@ -7,6 +7,10 @@ amarillo y transiciones suaves.
 ## Demo
 
 - En construccion
+- Panel admin en pagina dedicada (`/admin.html`) accesible con triple click en el logo
+- Datos persistidos en localStorage para la demo
+- Imagenes cargadas desde archivos locales (data URL)
+- En produccion, se recomienda subir imagenes a Firebase Storage u otro storage
 
 ## Objetivo
 

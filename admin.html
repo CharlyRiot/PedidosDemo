@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Panel admin para demo de pedidos de comida."
+    />
+    <meta name="theme-color" content="#5A001A" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Fuego & Sol | Admin</title>
+  </head>
+  <body data-page="admin">
+    <div class="ambient" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="brand">
+        <img class="brand-logo" src="/src/img/FS_logo.png" alt="Logo Fuego & Sol" />
+        <div class="brand-text">
+          <span class="brand-mark">Fuego & Sol</span>
+          <span class="brand-tag">Pedidos rapidos y sabrosos</span>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <a href="/">Volver al sitio</a>
+        <a href="#admin">Admin</a>
+      </nav>
+      <span class="admin-indicator" aria-hidden="true">Admin activo</span>
+      <button class="mini-button demo-button" data-cta="open-demo">Demo</button>
+    </header>
+
+    <main>
+      <section id="admin" class="admin-panel is-open" data-admin-panel aria-hidden="false">
+        <div class="section-head">
+          <h2>Admin del menu</h2>
+          <p>Editar platillos, precios e imagenes (demo local).</p>
+        </div>
+        <div class="admin-grid">
+          <form class="admin-form" data-admin-form>
+            <label>
+              Nombre
+              <input type="text" placeholder="Nuevo platillo" data-admin-field="name" />
+            </label>
+            <label>
+              Descripcion
+              <textarea
+                rows="3"
+                placeholder="Descripcion corta"
+                data-admin-field="description"
+              ></textarea>
+            </label>
+            <label>
+              Precio MXN
+              <input type="number" step="0.1" placeholder="0.00" data-admin-field="price" />
+            </label>
+            <label class="admin-toggle">
+              <input type="checkbox" data-admin-field="show" checked />
+              Mostrar en menu
+            </label>
+            <label>
+              Foto
+              <input type="file" accept="image/*" data-admin-field="image" />
+            </label>
+            <div class="admin-preview" data-admin-preview>
+              <span>Vista previa</span>
+            </div>
+            <button class="cta-button solid" type="submit">
+              Crear platillo
+            </button>
+          </form>
+          <div class="admin-list" data-admin-list></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal" data-modal="demo" aria-hidden="true">
+      <div class="modal-backdrop" data-cta="close-modal"></div>
+      <div class="modal-panel" role="dialog" aria-modal="true">
+        <div class="modal-head">
+          <h3>Demo tecnica</h3>
+          <button class="mini-button" data-cta="close-modal">Cerrar</button>
+        </div>
+        <div class="modal-body">
+          <p>
+            Esta demo guarda los platillos en tu navegador usando localStorage.
+            Las fotos se almacenan como archivos locales temporales para la
+            vista previa.
+          </p>
+          <p>
+            En produccion se recomienda subir las imagenes a un storage como
+            Firebase Storage y guardar los datos en un backend real.
+          </p>
+        </div>
+        <div class="modal-actions">
+          <button class="cta-button solid" data-cta="close-modal">
+            Entendido
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <p>Admin demo · <span data-year></span></p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
