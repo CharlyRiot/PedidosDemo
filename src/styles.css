@@ -298,6 +298,73 @@ section.is-visible {
   box-shadow: var(--shadow-soft);
 }
 
+.promo-price-badge {
+  position: absolute;
+  bottom: 12%;
+  left: 10%;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: linear-gradient(130deg, var(--mustard-500), var(--burger-red-500));
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1.4rem;
+  box-shadow: var(--shadow-hard);
+  border: 2px solid rgba(255, 241, 204, 0.6);
+  transform: rotate(-6deg);
+  animation: badge-float 2.8s ease-in-out infinite;
+}
+
+.promo-price-badge::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.6),
+    rgba(255, 255, 255, 0)
+  );
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.promo {
+  display: grid;
+  gap: 20px;
+}
+
+.promo-card {
+  display: grid;
+  grid-template-columns: minmax(200px, 260px) 1fr;
+  gap: 24px;
+  background: rgba(255, 241, 204, 0.12);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+  align-items: center;
+}
+
+.promo-media {
+  min-height: 220px;
+  border-radius: var(--radius-md);
+  background-image: url("/src/img/destacado-01.jpg"),
+    linear-gradient(135deg, var(--mustard-400), var(--burger-red-500));
+  background-size: cover;
+  background-position: center;
+}
+
+.promo-body p {
+  color: rgba(255, 241, 204, 0.75);
+  margin: 10px 0;
+}
+
+.promo-price {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--mustard-500);
+  margin: 14px 0 18px;
+}
+
 .section-head {
   display: flex;
   align-items: flex-end;
@@ -998,6 +1065,16 @@ body.admin-active .admin-indicator {
   }
 }
 
+@keyframes badge-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-4deg);
+  }
+}
+
 @media (max-width: 900px) {
   .main-nav {
     display: none;
@@ -1023,6 +1100,10 @@ body.admin-active .admin-indicator {
   .admin-actions {
     grid-auto-flow: column;
     justify-content: flex-start;
+  }
+
+  .promo-card {
+    grid-template-columns: 1fr;
   }
 
   .cart-item {

@@ -40,7 +40,18 @@ const defaultMenuItems = [
   },
 ];
 
+const defaultPromoItem = {
+  id: "promo-del-dia",
+  name: "Promo Fuego Express",
+  description: "Hamburguesa doble, papas y bebida lista en minutos.",
+  price: 7.9,
+  mediaClass: "promo",
+  image: "",
+  showInMenu: false,
+};
+
 const STORAGE_KEY = "demo-menu-items";
+const PROMO_KEY = "demo-promo-item";
 
 const createMenuItemId = (name) => {
   const base = name
@@ -89,6 +100,38 @@ const saveMenuItems = () => {
 
 let menuItems = loadMenuItems();
 
+const loadPromoItem = () => {
+  try {
+    const raw = localStorage.getItem(PROMO_KEY);
+    if (!raw) {
+      return { ...defaultPromoItem };
+    }
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === "object") {
+      return {
+        ...defaultPromoItem,
+        ...parsed,
+        id: "promo-del-dia",
+        mediaClass: "promo",
+        showInMenu: false,
+      };
+    }
+  } catch (error) {
+    return { ...defaultPromoItem };
+  }
+  return { ...defaultPromoItem };
+};
+
+const savePromoItem = (item) => {
+  try {
+    localStorage.setItem(PROMO_KEY, JSON.stringify(item));
+  } catch (error) {
+    // Ignore storage errors for demo purposes.
+  }
+};
+
+let promoItem = loadPromoItem();
+
 let cartItems = [
   {
     id: "combo-sol",
@@ -120,6 +163,8 @@ const brandArea = document.querySelector(".brand");
 const isAdminPage = document.body?.dataset.page === "admin";
 const adminPanel = document.querySelector("[data-admin-panel]");
 const adminForm = document.querySelector("[data-admin-form]");
+const promoForm = document.querySelector("[data-promo-form]");
+const promoPreview = promoForm?.querySelector("[data-promo-preview]");
 const adminList = document.querySelector("[data-admin-list]");
 const adminPreview = adminForm?.querySelector("[data-admin-preview]");
 const demoModal = document.querySelector('[data-modal="demo"]');
@@ -187,6 +232,38 @@ const syncCartItems = () => {
   });
 };
 
+const renderPromo = () => {
+  const promoName = document.querySelector("[data-promo-name]");
+  const promoDescription = document.querySelector("[data-promo-description]");
+  const promoPrice = document.querySelector("[data-promo-price]");
+  const promoMedia = document.querySelector("[data-promo-media]");
+  const promoPlate = document.querySelector("[data-promo-plate]");
+  const promoHeroPrice = document.querySelector("[data-promo-hero-price]");
+  if (!promoName || !promoDescription || !promoPrice) {
+    return;
+  }
+  promoName.textContent = promoItem.name;
+  promoDescription.textContent = promoItem.description;
+  promoPrice.textContent = formatPrice(promoItem.price);
+  if (promoHeroPrice) {
+    promoHeroPrice.textContent = formatPrice(promoItem.price);
+  }
+  if (promoMedia && promoItem.image) {
+    promoMedia.style.backgroundImage = `url('${promoItem.image}')`;
+    promoMedia.style.backgroundSize = "cover";
+    promoMedia.style.backgroundPosition = "center";
+  }
+  if (promoPlate) {
+    if (promoItem.image) {
+      promoPlate.style.backgroundImage = `url('${promoItem.image}')`;
+      promoPlate.style.backgroundSize = "cover";
+      promoPlate.style.backgroundPosition = "center";
+    } else {
+      promoPlate.style.backgroundImage = "";
+    }
+  }
+};
+
 const addToCart = (id) => {
   if (!id) {
     return;
@@ -198,6 +275,20 @@ const addToCart = (id) => {
   }
   const item = getCatalogItem(id);
   if (!item) {
+    if (id === "promo-del-dia") {
+      cartItems = [
+        ...cartItems,
+        {
+          id: promoItem.id,
+          name: promoItem.name,
+          note: "Promocion del dia",
+          price: promoItem.price,
+          qty: 1,
+          mediaClass: promoItem.mediaClass,
+          image: promoItem.image || "",
+        },
+      ];
+    }
     return;
   }
   cartItems = [
@@ -311,6 +402,7 @@ const renderAdminList = () => {
     return;
   }
   adminList.innerHTML = menuItems
+    .filter((item) => item.id !== "promo-del-dia")
     .map((item) => {
       const imageStyle = item.image
         ? `style="background-image: url('${item.image}')"`
@@ -372,6 +464,7 @@ syncCartItems();
 renderCart();
 renderDetailPrice();
 renderAdminList();
+renderPromo();
 
 if (isAdminPage && adminPanel) {
   adminPanel.classList.add("is-open");
@@ -558,6 +651,71 @@ if (adminForm) {
       imageField.dataset.image = "";
     }
     updatePreview(adminPreview, "");
+  });
+}
+
+if (promoForm) {
+  const promoNameField = promoForm.querySelector('[data-promo-field="name"]');
+  const promoDescriptionField = promoForm.querySelector(
+    '[data-promo-field="description"]'
+  );
+  const promoPriceField = promoForm.querySelector('[data-promo-field="price"]');
+  const promoImageField = promoForm.querySelector('[data-promo-field="image"]');
+
+  const hydratePromoForm = () => {
+    if (promoNameField) {
+      promoNameField.value = promoItem.name;
+    }
+    if (promoDescriptionField) {
+      promoDescriptionField.value = promoItem.description;
+    }
+    if (promoPriceField) {
+      promoPriceField.value = promoItem.price;
+    }
+    if (promoImageField) {
+      promoImageField.dataset.image = promoItem.image || "";
+    }
+    updatePreview(promoPreview, promoItem.image);
+  };
+
+  hydratePromoForm();
+
+  if (promoImageField) {
+    promoImageField.addEventListener("change", async () => {
+      const file = promoImageField.files?.[0];
+      if (!file) {
+        promoImageField.dataset.image = "";
+        updatePreview(promoPreview, "");
+        return;
+      }
+      const dataUrl = await readFileAsDataUrl(file);
+      promoImageField.dataset.image = dataUrl;
+      updatePreview(promoPreview, dataUrl);
+    });
+  }
+
+  promoForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = promoNameField?.value.trim();
+    const description = promoDescriptionField?.value.trim();
+    const price = Number.parseFloat(promoPriceField?.value || "0");
+    if (!name || !description || Number.isNaN(price)) {
+      return;
+    }
+    const image = promoImageField?.dataset.image || promoItem.image || "";
+    promoItem = {
+      ...promoItem,
+      name,
+      description,
+      price,
+      image,
+      id: "promo-del-dia",
+      mediaClass: "promo",
+      showInMenu: false,
+    };
+    savePromoItem(promoItem);
+    renderPromo();
+    hydratePromoForm();
   });
 }
 

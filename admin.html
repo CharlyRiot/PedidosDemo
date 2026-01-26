@@ -74,6 +74,35 @@
               Crear platillo
             </button>
           </form>
+          <form class="admin-form" data-promo-form>
+            <h3 class="admin-title">Promocion del dia</h3>
+            <label>
+              Nombre
+              <input type="text" placeholder="Promo del dia" data-promo-field="name" />
+            </label>
+            <label>
+              Descripcion
+              <textarea
+                rows="3"
+                placeholder="Descripcion corta"
+                data-promo-field="description"
+              ></textarea>
+            </label>
+            <label>
+              Precio MXN
+              <input type="number" step="0.1" placeholder="0.00" data-promo-field="price" />
+            </label>
+            <label>
+              Foto
+              <input type="file" accept="image/*" data-promo-field="image" />
+            </label>
+            <div class="admin-preview" data-promo-preview>
+              <span>Vista previa</span>
+            </div>
+            <button class="cta-button solid" type="submit">
+              Guardar promocion
+            </button>
+          </form>
           <div class="admin-list" data-admin-list></div>
         </div>
       </section>

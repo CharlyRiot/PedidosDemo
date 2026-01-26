@@ -11,6 +11,7 @@ amarillo y transiciones suaves.
 - Datos persistidos en localStorage para la demo
 - Imagenes cargadas desde archivos locales (data URL)
 - En produccion, se recomienda subir imagenes a Firebase Storage u otro storage
+- Promo del dia editable desde admin (precio grande y visible en la pagina)
 
 ## Objetivo
 
