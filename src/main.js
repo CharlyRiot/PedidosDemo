@@ -136,26 +136,8 @@ const savePromoItem = (item) => {
 
 let promoItem = loadPromoItem();
 
-let cartItems = [
-  {
-    id: "combo-sol",
-    name: "Combo Sol Dorado",
-    note: "Sin cebolla, extra salsa",
-    price: 8.5,
-    qty: 1,
-    mediaClass: "one",
-    image: "",
-  },
-  {
-    id: "wrap-picante",
-    name: "Wrap Picante",
-    note: "Extra queso",
-    price: 6.2,
-    qty: 2,
-    mediaClass: "two",
-    image: "",
-  },
-];
+let cartItems = [];
+let deliveryOption = "delivery";
 
 const yearTarget = document.querySelector("[data-year]");
 if (yearTarget) {
@@ -177,6 +159,7 @@ const formatPrice = (value) =>
   new Intl.NumberFormat("es-MX", {
     style: "currency",
     currency: "MXN",
+    currencyDisplay: "code",
     minimumFractionDigits: 2,
   }).format(value);
 
@@ -356,7 +339,8 @@ const renderCart = () => {
     (total, item) => total + item.price * item.qty,
     0
   );
-  const shipping = subtotal > 0 ? 1.5 : 0;
+  const shipping =
+    subtotal > 0 && deliveryOption === "delivery" ? 30 : 0;
   const total = subtotal + shipping;
 
   list.innerHTML = cartItems
@@ -384,6 +368,26 @@ const renderCart = () => {
     <div class="summary-row">
       <span>Subtotal</span>
       <span>${formatPrice(subtotal)}</span>
+    </div>
+    <div class="summary-row summary-option">
+      <label>
+        <input
+          type="radio"
+          name="delivery-option"
+          value="delivery"
+          ${deliveryOption === "delivery" ? "checked" : ""}
+        />
+        Envio (hasta 10 km)
+      </label>
+      <label>
+        <input
+          type="radio"
+          name="delivery-option"
+          value="pickup"
+          ${deliveryOption === "pickup" ? "checked" : ""}
+        />
+        Retiro en sucursal
+      </label>
     </div>
     <div class="summary-row">
       <span>Envio</span>
@@ -482,6 +486,13 @@ const scrollToSection = (selector) => {
     return;
   }
   section.scrollIntoView({ behavior: "smooth", block: "start" });
+};
+
+const focusCheckoutName = () => {
+  const input = document.querySelector('[data-field="name"]');
+  if (input) {
+    input.focus({ preventScroll: true });
+  }
 };
 
 const setBodyLock = (locked) => {
@@ -834,7 +845,8 @@ const renderOrderSummary = () => {
     (total, item) => total + item.price * item.qty,
     0
   );
-  const shipping = subtotal > 0 ? 1.5 : 0;
+  const shipping =
+    subtotal > 0 && deliveryOption === "delivery" ? 30 : 0;
   const total = subtotal + shipping;
 
   orderSummary.innerHTML = cartItems
@@ -857,7 +869,9 @@ const renderOrderSummary = () => {
       <span>${formatPrice(subtotal)}</span>
     </div>
     <div class="summary-item">
-      <span>Envio</span>
+      <span>${
+        deliveryOption === "delivery" ? "Envio (hasta 10 km)" : "Retiro en sucursal"
+      }</span>
       <span>${formatPrice(shipping)}</span>
     </div>
     <div class="summary-item total">
@@ -919,6 +933,7 @@ document.addEventListener("click", (event) => {
     scrollToSection("#carrito");
   } else if (action === "go-checkout") {
     scrollToSection("#pago");
+    setTimeout(focusCheckoutName, 250);
   } else if (action === "open-demo") {
     openDemoModal();
   } else if (action === "confirm-order") {
@@ -944,6 +959,17 @@ document.addEventListener("click", (event) => {
     cartItems = [];
     renderCart();
     showOrderSuccess();
+  }
+});
+
+document.addEventListener("change", (event) => {
+  const target = event.target;
+  if (!(target instanceof HTMLInputElement)) {
+    return;
+  }
+  if (target.name === "delivery-option") {
+    deliveryOption = target.value === "pickup" ? "pickup" : "delivery";
+    renderCart();
   }
 });
 
